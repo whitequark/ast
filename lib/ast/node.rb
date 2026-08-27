@@ -210,7 +210,7 @@ module AST
     # @return [String]
     def inspect(indent=0)
       indented = "  " * indent
-      sexp = "#{indented}s(:#{@type}"
+      sexp = "#{indented}s(#{@type.inspect}"
 
       children.each do |child|
         if child.is_a?(Node)
