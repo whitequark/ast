@@ -186,19 +186,19 @@ module AST
     # @return [String]
     def to_sexp(indent=0)
       indented = "  " * indent
-      sexp = "#{indented}(#{fancy_type}"
+      sexp = ["#{indented}(#{fancy_type}"]
 
       children.each do |child|
         if child.is_a?(Node)
-          sexp += "\n#{child.to_sexp(indent + 1)}"
+          sexp << "\n#{child.to_sexp(indent + 1)}"
         else
-          sexp += " #{child.inspect}"
+          sexp << " #{child.inspect}"
         end
       end
 
-      sexp += ")"
+      sexp << ")"
 
-      sexp
+      sexp.join('')
     end
 
     alias to_s to_sexp
@@ -210,19 +210,19 @@ module AST
     # @return [String]
     def inspect(indent=0)
       indented = "  " * indent
-      sexp = "#{indented}s(:#{@type}"
+      sexp = ["#{indented}s(:#{@type}"]
 
       children.each do |child|
         if child.is_a?(Node)
-          sexp += ",\n#{child.inspect(indent + 1)}"
+          sexp << ",\n#{child.inspect(indent + 1)}"
         else
-          sexp += ", #{child.inspect}"
+          sexp << ", #{child.inspect}"
         end
       end
 
-      sexp += ")"
+      sexp << ")"
 
-      sexp
+      sexp.join('')
     end
 
     # @return [AST::Node] self
